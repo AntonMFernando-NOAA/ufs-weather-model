@@ -44,6 +44,21 @@ for i = 1, #ufs_modules do
   end
 end
 
+local runtime_lib_dirs = {
+  {root = "jasper_ROOT", libdir = "lib64"},
+  {root = "libpng_ROOT", libdir = "lib64"},
+  {root = "hdf5_ROOT", libdir = "lib"},
+  {root = "netcdf_c_ROOT", libdir = "lib64"},
+  {root = "netcdf_fortran_ROOT", libdir = "lib"},
+}
+
+for _, library in ipairs(runtime_lib_dirs) do
+  local root = os.getenv(library.root)
+  if root then
+    prepend_path("LD_LIBRARY_PATH", pathJoin(root, library.libdir))
+  end
+end
+
 nccmp_ver=os.getenv("nccmp_ver") or "1.9.0.1"
 load(pathJoin("nccmp", nccmp_ver))
 load("pmix/5.0.11")
