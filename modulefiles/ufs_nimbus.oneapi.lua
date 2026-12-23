@@ -45,6 +45,7 @@ for i = 1, #ufs_modules do
 end
 
 local runtime_lib_dirs = {
+  {root = "openblas_ROOT", libdir = "lib"},
   {root = "jasper_ROOT", libdir = "lib64"},
   {root = "libpng_ROOT", libdir = "lib64"},
   {root = "hdf5_ROOT", libdir = "lib"},
