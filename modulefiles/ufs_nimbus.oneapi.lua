@@ -51,6 +51,7 @@ local runtime_lib_dirs = {
   {root = "hdf5_ROOT", libdir = "lib"},
   {root = "netcdf_c_ROOT", libdir = "lib64"},
   {root = "netcdf_fortran_ROOT", libdir = "lib"},
+  {root = "parallelio_ROOT", libdir = "lib"},
 }
 
 for _, library in ipairs(runtime_lib_dirs) do
